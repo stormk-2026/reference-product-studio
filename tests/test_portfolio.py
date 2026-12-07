@@ -1,3 +1,7 @@
+import re
+from datetime import date
+from xml.etree import ElementTree
+
 from fastapi.testclient import TestClient
 
 from studio.web.app import create_app
@@ -24,11 +28,41 @@ def test_public_portfolio_does_not_create_private_workflow(tmp_path, monkeypatch
                     assert "Storm Studio" in response.text
                     assert "浙ICP备2026082439号-1" in response.text
                     assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
+                    if path == "/resume":
+                        assert "<h1>郭慧康</h1>" in response.text
+                    else:
+                        assert "stormg" in response.text, path
+                        assert "郭慧康" not in response.text, path
+                        assert "huikang guo" not in response.text.casefold(), path
             assert client.get("/projects/unknown").status_code == 404
             legacy_tools = client.get("/tools", follow_redirects=False)
             assert legacy_tools.status_code == 308
             assert legacy_tools.headers["location"] == "/projects/visual-workbench"
     assert not (tmp_path / "studio.db").exists()
+
+
+def test_home_timeline_links_to_dated_public_projects(tmp_path):
+    with TestClient(create_app(tmp_path), base_url="http://localhost") as client:
+        home = client.get("/").text
+        section = re.search(r'<section\b[^>]* id="timeline"[^>]*>(.*?)</section>', home, re.S)
+        assert section, "Home page must expose the timeline anchor"
+        listing = re.search(r'<ol class="milestone-list">.*?</ol>', section[1], re.S)
+        assert listing, "Milestones must be available in the server-rendered page"
+        items = ElementTree.fromstring(listing[0]).findall("li")
+        assert len(items) >= 2
+        dates = []
+        for item in items:
+            month = item.find(".//time").attrib["datetime"]
+            dates.append(date.fromisoformat(month + "-01"))
+            links = item.findall(".//a")
+            assert links, f"Milestone {month} needs a detail link"
+            for link in links:
+                target = link.attrib["href"]
+                if target == "/about#experience":
+                    assert 'id="experience"' in client.get("/about").text
+                else:
+                    assert target.startswith("/projects/") and target in PUBLIC_PAGES
+        assert dates == sorted(dates, reverse=True)
 
 
 def test_workspace_requires_login_and_preserves_only_allowed_tool(tmp_path):

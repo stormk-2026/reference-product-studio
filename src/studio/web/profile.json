@@ -60,5 +60,55 @@
       ]
     }
   ],
-  "education": "天津大学仁爱学院 · 通信工程本科 · 2012 — 2016"
+  "education": "天津大学仁爱学院 · 通信工程本科 · 2012 — 2016",
+  "milestones": [
+    {
+      "date": "2026-12",
+      "title": "开源 UGC Studio",
+      "summary": "用真实 App 录屏、真人开场和逐词字幕，批量剪出竖屏推广短片。",
+      "href": "/projects/ugc-studio"
+    },
+    {
+      "date": "2026-11",
+      "title": "把行前清单做成小红书小工具",
+      "summary": "在「大签」里查目的地、核对入境资料出处，再把要带的材料逐项勾掉。",
+      "href": "/projects/daqian"
+    },
+    {
+      "date": "2026-11",
+      "title": "流境上架 Google Play",
+      "summary": "把专注计时、心笺和回顾放进同一个 Flutter 应用，发布 Android 版本。",
+      "href": "/projects/flow"
+    },
+    {
+      "date": "2026-06",
+      "title": "完成异地机顶盒远程播控系统",
+      "summary": "把 Android、红外和局域网控制封装成工具，供 Agent 执行操作、监控信号和诊断故障。",
+      "href": "/projects/remote-control"
+    },
+    {
+      "date": "2025-08",
+      "title": "开始开发 Trundertrack",
+      "summary": "为 Farcaster 用户做交易复盘工具，可以记录策略和心情，也可以分享交易日记。",
+      "href": "/projects/trundertrack"
+    },
+    {
+      "date": "2024-08",
+      "title": "参与杭麻馆开发",
+      "summary": "用 Cocos 和 TypeScript 开发游戏大厅，打通游戏引擎与 Android 原生页面的跳转和数据同步。",
+      "href": "/projects/hangmaguan"
+    },
+    {
+      "date": "2019-06",
+      "title": "开始做运营商电视大屏应用",
+      "summary": "为教育和娱乐应用适配各省的计费接口、播放器和遥控器导航。",
+      "href": "/projects/tv-suite"
+    },
+    {
+      "date": "2016-06",
+      "title": "从 Android 开发起步",
+      "summary": "进入移动端开发行业，参与商城、支付和即时通信类应用的研发。",
+      "href": "/about#experience"
+    }
+  ]
 }

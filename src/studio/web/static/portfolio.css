@@ -181,3 +181,61 @@ dialog{color:var(--ink)}.contact-value{caret-color:var(--ink)}
   .latest-copy { padding: 18px 14px 23px; }
   .latest-media { padding: 19px 10px; }
 }
+
+.milestones {
+  display: grid;
+  grid-template-columns: minmax(12rem, .6fr) minmax(0, 1.4fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
+  border-top: 1px solid var(--line);
+}
+.milestone-heading { position: sticky; top: 3rem; }
+.milestone-heading h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
+.milestone-years {
+  margin: .75rem 0 1.5rem;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .08em;
+}
+.milestone-list { list-style: none; margin: 0; padding: 0; }
+.milestone-list li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 0 0 1.75rem 1.75rem;
+}
+.milestone-list li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: .7rem;
+  bottom: -.7rem;
+  left: .25rem;
+  border-left: 1px solid var(--line);
+}
+.milestone-list li::after {
+  content: "";
+  position: absolute;
+  top: .48rem;
+  left: 0;
+  width: .56rem;
+  height: .56rem;
+  border: 2px solid var(--green);
+  border-radius: 50%;
+  background: var(--page);
+  box-sizing: border-box;
+}
+.milestone-list li:first-child::after { background: var(--green); }
+.milestone-list li:last-child { padding-bottom: 0; }
+.milestone-list time { color: var(--green); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.milestone-story h3 { font-size: 1.125rem; line-height: 1.5; }
+.milestone-story h3 a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.milestone-story h3 span { color: var(--green); font-size: .8em; }
+.milestone-story p { margin-top: .3rem; font-size: 1rem; }
+@media (max-width: 760px) {
+  .milestones { grid-template-columns: 1fr; gap: 2rem; }
+  .milestone-heading { position: static; }
+  .milestone-years { margin: .45rem 0 .7rem; }
+  .milestone-list li { grid-template-columns: 1fr; gap: .25rem; padding-left: 1.4rem; }
+  .site-header nav a { padding-inline: clamp(.65rem, 4vw, 1.375rem); }
+}
