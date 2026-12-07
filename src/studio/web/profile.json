@@ -29,7 +29,8 @@
       "period": "2025.10 — 至今",
       "points": [
         "主导或参与海外社交金融、AI 社交、效率工具的双端架构与迭代，独立构建流境、觅境、AI 视觉工作台、小红书小工具大签、远程播控系统与 DApp。",
-        "负责跨端架构、音视频 / IM 接入、Web3 钱包交互及前后端部署，通过 AI 辅助研发与验证完成交付。"
+        "负责跨端架构、音视频 / IM 接入、Web3 钱包交互及前后端部署，通过 AI 辅助研发与验证完成交付。",
+        "为 AI 漫剧开发 ComfyUI 分镜与选片流程，把角色参考、首帧、动态预览和增强结果按镜头关联，方便创作者回看和重做。"
       ],
       "slug": "independent"
     },
@@ -85,16 +86,52 @@
       "href": "/projects/flow"
     },
     {
+      "date": "2026-11",
+      "title": "用 Indie App Factory 验证 Flutter 应用模板",
+      "summary": "从同一份 Flutter 模板构建样包，检查广告解锁和订阅权益，再把 APK、商店文案和校验结果放在一起复核。",
+      "href": "/projects/indie-app-factory"
+    },
+    {
+      "date": "2026-11",
+      "title": "把多品牌应用的发版过程放进白标交付控制台",
+      "summary": "按品牌核对包名、签名、商店资料和隐私申报，把待审版本和对应的构建产物放在一起，提交前由人确认。",
+      "href": "/projects/white-label-delivery"
+    },
+    {
       "date": "2026-10",
       "title": "觅境加入地点分享",
       "summary": "在 Flutter 地图上标记好地方，把坐标、现场照片和找点说明存成一条记录，再用链接分享给朋友。",
       "href": "/projects/seek"
     },
     {
+      "date": "2026-10",
+      "title": "用「寻播」调试电视红外遥控",
+      "summary": "在 Android 设备上学习和管理 USB 红外按键，用摄像头标定电视画面的四角，保留每次调试的记录。",
+      "href": "/projects/xunbo"
+    },
+    {
       "date": "2026-09",
       "title": "发布 AI 视觉工作台 Beta 版",
       "summary": "从商品实拍生成白底图、场景图和说明书草图。多件商品共用场景时，先确认第一张样图，再生成其余图片。",
       "href": "/projects/visual-workbench"
+    },
+    {
+      "date": "2026-09",
+      "title": "搭建 AI 漫剧制作工作流",
+      "summary": "把剧情拆成分镜，为每个镜头选定角色、服装和场景参考。在 ComfyUI 里确认首帧、试看动态预览，再增强选中的镜头。",
+      "href": "/projects/ai-comic-workflow"
+    },
+    {
+      "date": "2026-09",
+      "title": "做服饰商品文案的起草与审核工具",
+      "summary": "先录入面料、款式等商品事实，再据此生成文案草稿。编辑可以修订和确认，按选定的版本导出。",
+      "href": "/projects/merchant-content-workbench"
+    },
+    {
+      "date": "2026-09",
+      "title": "开发 LumaDrama 短剧播放器原型",
+      "summary": "用 Flutter 实现竖屏刷剧、按集连播和续看，并在 Android 上验证画中画播放。",
+      "href": "/projects/luma-drama"
     },
     {
       "date": "2026-07",

@@ -68,7 +68,7 @@ SKILLS = [
     ),
 ]
 
-PROJECTS = [
+PRODUCTS_AND_WORKFLOWS = [
     (
         "visual-workbench",
         "AI Visual Workbench",
@@ -77,12 +77,40 @@ PROJECTS = [
         "Integrated Kimi and Seedream with review steps, usage limits, and private asset storage.",
     ),
     (
+        "ai-comic-workflow",
+        "AI Comic Production Workflow",
+        "Workflow and ComfyUI node developer | Sep 2026",
+        "Turned story drafts into editable shots linked to character and scene references. "
+        "Built ComfyUI nodes to select a first frame, preview motion and upscale approved clips.",
+    ),
+    (
         "ugc-studio",
         "UGC Studio for App Acquisition",
         "Workflow developer | Python, FFmpeg, Streamlit, FastAPI",
         "Built a workflow that renders batches of vertical ads for ad-supported apps. "
         "Used FFmpeg to combine presenter intros, real app screen recordings, voiceovers, "
         "and word-timed captions.",
+    ),
+    (
+        "white-label-delivery",
+        "White-Label App Delivery Console",
+        "Workflow developer | Nov 2026",
+        "Built a console to manage brand variants of Android apps. Tracked brand configuration, "
+        "signed builds, device checks and release materials for each variant.",
+    ),
+    (
+        "merchant-content-workbench",
+        "Product Copy and Review Workbench",
+        "Workflow developer | Sep 2026",
+        "Built a local tool for entering and validating apparel product facts. In the internal "
+        "version, editors review AI-generated copy and export the approved revision.",
+    ),
+    (
+        "indie-app-factory",
+        "Indie App Factory",
+        "Flutter and workflow developer | Nov 2026",
+        "Built a local workflow for starting apps from a Flutter template, configuring ad and "
+        "subscription entitlements, and building and checking release artifacts.",
     ),
     (
         "daqian",
@@ -103,6 +131,23 @@ PROJECTS = [
         "Seek",
         "Independent developer",
         "Built a personal map for saving locations with photos, notes, and coordinates, with local drafts.",
+    ),
+]
+
+MOBILE_AND_DEVICES = [
+    (
+        "luma-drama",
+        "LumaDrama",
+        "Flutter developer | Sep 2026 | Playback prototype",
+        "Built a vertical short-drama player with episode queues, locally saved playback progress "
+        "and Android picture-in-picture.",
+    ),
+    (
+        "xunbo",
+        "Xunbo",
+        "Android developer | Oct 2026 | Device control prototype",
+        "Built a phone prototype that learns and sends infrared commands over USB. Added a "
+        "CameraX preview with four-point calibration to locate the TV screen.",
     ),
     (
         "trundertrack",
@@ -193,6 +238,7 @@ def build_resume(output: Path) -> None:
     meta = ParagraphStyle(
         "Meta", parent=body, fontSize=8.8, leading=12, textColor=muted, spaceAfter=2
     )
+    project_body = ParagraphStyle("Project body", parent=body, fontSize=10, leading=14, spaceAfter=11)
     contact = ParagraphStyle("Contact", parent=meta, spaceAfter=12)
     document = SimpleDocTemplate(
         str(output),
@@ -246,21 +292,24 @@ def build_resume(output: Path) -> None:
             Paragraph("Education", section),
             Paragraph("Bachelor's degree in Communications Engineering | 2012 - 2016", body),
             Paragraph("Ren'ai College, Tianjin University", meta),
-            PageBreak(),
-            Paragraph("Projects", section),
         ]
     )
-    for slug, name, detail, description in PROJECTS:
-        link = f'<link href="{SITE}/projects/{slug}">{escape(name)}</link>'
-        flow.append(
-            KeepTogether(
-                [
-                    Paragraph(link, entry),
-                    Paragraph(escape(detail), meta),
-                    Paragraph(escape(description), body),
-                ]
+    for heading, projects in (
+        ("Products and Workflows", PRODUCTS_AND_WORKFLOWS),
+        ("Mobile Apps and Connected Devices", MOBILE_AND_DEVICES),
+    ):
+        flow.extend([PageBreak(), Paragraph(heading, section)])
+        for slug, name, detail, description in projects:
+            link = f'<link href="{SITE}/projects/{slug}">{escape(name)}</link>'
+            flow.append(
+                KeepTogether(
+                    [
+                        Paragraph(link, entry),
+                        Paragraph(escape(detail), meta),
+                        Paragraph(escape(description), project_body),
+                    ]
+                )
             )
-        )
 
     def footer(canvas, doc):
         canvas.setFont("Resume Sans", 8)

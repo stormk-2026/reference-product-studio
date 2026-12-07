@@ -440,6 +440,289 @@
     "image_height": 288
   },
   {
+    "slug": "ai-comic-workflow",
+    "name": "AI 漫剧制作工作流",
+    "en": "AI STORYBOARD",
+    "category": "tools",
+    "kind": "AI 创作工具",
+    "status": "工作流案例",
+    "tone": "lavender",
+    "tagline": "把一段剧情拆成分镜，把选定的首帧送进视频生成。",
+    "description": "为漫剧短片搭建 ComfyUI 制作流程。创作者输入剧情、时长、画幅与风格，逐镜调整提示词、选定首帧，再生成和增强镜头视频。",
+    "role": "工作流设计与 ComfyUI 节点开发",
+    "tags": [
+      "ComfyUI",
+      "Python",
+      "分镜与图生视频"
+    ],
+    "period": "2026.09",
+    "images": [],
+    "video": null,
+    "links": [],
+    "story": "制作一组镜头时，选错参考图或首帧会让后续片段偏离分镜。我把分镜清单、参考图编号与已批准的首帧关联起来，让创作者能回到某一镜头重新选图、修改动作或继续生成。",
+    "features": [
+      [
+        "剧情与分镜",
+        "接入文本模型，把一段剧情拆成镜头。逐镜记录时长、动作和首帧提示词，创作者能在 ComfyUI 侧栏修改并保存分镜版本。"
+      ],
+      [
+        "角色参考与首帧",
+        "给每个镜头绑定已确认的角色、服装和场景参考。创作者从候选图中选定首帧，后续视频生成沿用这张图。"
+      ],
+      [
+        "动态预览与增强",
+        "先生成低清片段，检查角色动作、镜头节奏和前后衔接。只把选中的镜头送去高清增强，修改某个镜头时可以从该镜头的记录继续。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "network",
+      "label": "STORYBOARD TO VIDEO",
+      "hub": "分镜清单",
+      "nodes": [
+        "剧情拆解",
+        "首帧选定",
+        "镜头生成"
+      ],
+      "footer": "选定首帧 → 动态预览 → 高清增强"
+    }
+  },
+  {
+    "slug": "white-label-delivery",
+    "name": "白标应用交付控制台",
+    "en": "WHITE LABEL DELIVERY",
+    "category": "engineering",
+    "kind": "发行工程",
+    "status": "工程案例",
+    "tone": "sand",
+    "tagline": "把每个品牌的配置、签名和商店材料放回对应版本。",
+    "description": "面向多品牌 Android 应用交付，为每个应用管理包名、签名、构建产物和商店材料，方便开发者在提交前逐项核对。",
+    "role": "交付流程设计与实现",
+    "tags": [
+      "Android",
+      "AAB / 签名",
+      "版本管理"
+    ],
+    "period": "2026.11",
+    "images": [],
+    "video": null,
+    "links": [],
+    "story": "同时维护几个品牌时，构建通过只是第一步。包体还要与对应品牌的签名、政策链接和商店资料匹配。我把这些资料挂在各自应用的交付记录上，保留人工复核环节。",
+    "features": [
+      [
+        "按品牌配置与构建",
+        "将应用标识、品牌资源和签名绑定到对应项目。跟踪构建日志和产物，方便核对本次实际交付的版本。"
+      ],
+      [
+        "发版材料复核",
+        "把商店资料、政策链接和当前版本放在同一条交付记录上，对候选包做人工确认并保留版本记录。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "distribution",
+      "label": "ANDROID RELEASES",
+      "hub": "白标交付",
+      "nodes": [
+        "品牌配置",
+        "签名构建",
+        "商店资料"
+      ],
+      "footer": "从候选包到提交前复核"
+    }
+  },
+  {
+    "slug": "indie-app-factory",
+    "name": "Indie App Factory · Flutter 应用孵化工作台",
+    "en": "INDIE APP FACTORY",
+    "category": "tools",
+    "kind": "开发工具",
+    "status": "工程案例",
+    "tone": "mint",
+    "tagline": "在 Flutter 原型里验证广告、订阅和免费额度。",
+    "description": "把 Flutter 工具应用的核心操作接入统一的权益判断，通过本地工作台和命令行生成工程、构建 Android 测试包并检查产物。",
+    "role": "工具链与 Flutter 模板开发",
+    "tags": [
+      "Flutter / Riverpod",
+      "Python CLI",
+      "权益与计量"
+    ],
+    "period": "2026.11",
+    "images": [],
+    "video": null,
+    "links": [],
+    "story": "试做一款新工具时，广告回调、免费次数与订阅恢复都要配合核心功能验证。我把这些能力提取为可复用模块，以压缩工具演示购买恢复、激励次数和离线使用。",
+    "features": [
+      [
+        "权益与额度",
+        "统一检查订阅状态、安装内免费额度和已获得的激励次数。测试模式下可离线走通模拟购买、恢复和额度消耗。"
+      ],
+      [
+        "构建与本地验收",
+        "用本地工作台管理 Flutter 源工程、品牌资源、测试 APK 和发布资料，结合构建日志及产物校验信息检查当前版本。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "distribution",
+      "label": "FLUTTER TOOLING",
+      "hub": "应用原型",
+      "nodes": [
+        "品牌配置",
+        "广告与订阅",
+        "本地验收"
+      ],
+      "footer": "Flutter 模板 → 测试包 → 验收报告"
+    }
+  },
+  {
+    "slug": "merchant-content-workbench",
+    "name": "服饰商品文案工作台",
+    "en": "PRODUCT COPY",
+    "category": "tools",
+    "kind": "商品内容工具",
+    "status": "本地作品",
+    "tone": "sand",
+    "tagline": "让每一版商品文案都能追溯到录入的事实。",
+    "description": "面向服饰商品详情文案，公开版本支持录入、校验和保存商品事实。本地开发版在此基础上接入 Kimi，串起起草、人工审核和指定版本导出。",
+    "role": "产品与全栈实现",
+    "tags": [
+      "Python",
+      "FastAPI / SQLite",
+      "Kimi"
+    ],
+    "period": "2026.09",
+    "images": [],
+    "video": null,
+    "links": [
+      {
+        "name": "查看 GitHub 源码",
+        "url": "https://github.com/stormk-2026/merchant-content-workbench"
+      }
+    ],
+    "story": "制作服饰详情文案时，已知的商品资料与模型补写的内容需要分开核对。我保留草稿所用的资料版本，人工修订后确认可用，再导出交接。",
+    "features": [
+      [
+        "公开版本 · 商品资料",
+        "录入商品名称、款号等字段，校验后写入本地数据库，未知资料可留空。"
+      ],
+      [
+        "本地开发版 · 起草与审核",
+        "根据已确认的资料生成草稿。编辑会产生新版本，每个版本分别确认后可导出 Markdown 或 JSON。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "network",
+      "label": "PRODUCT COPY REVIEW",
+      "hub": "商品事实",
+      "nodes": [
+        "资料校验",
+        "文案起草",
+        "人工审核"
+      ],
+      "footer": "资料版本 → 草稿 → 确认导出"
+    }
+  },
+  {
+    "slug": "luma-drama",
+    "name": "LumaDrama · 短剧播放器",
+    "en": "LUMA DRAMA",
+    "category": "personal",
+    "kind": "Flutter 产品原型",
+    "status": "原型展示",
+    "tone": "lavender",
+    "tagline": "竖屏刷剧，也能回到上次看到的那一集。",
+    "description": "面向海外用户的 Flutter 短剧播放原型，使用演示剧目验证上下滑切剧、按集连播、选集和本地续看。",
+    "role": "Flutter 客户端开发",
+    "tags": [
+      "Flutter / Provider",
+      "video_player",
+      "Android 画中画"
+    ],
+    "period": "2026.09",
+    "images": [],
+    "video": null,
+    "links": [
+      {
+        "name": "查看 GitHub 源码",
+        "url": "https://github.com/stormk-2026/luma_drama"
+      }
+    ],
+    "story": "播放列表、详情页和历史记录都有可能成为看片入口。我统一管理播放会话和播放器生命周期，让切换页面与续看共享同一份本地进度。",
+    "features": [
+      [
+        "浏览与连播",
+        "实现竖屏信息流、分类切换、选集及连续播放，支持本地保存进度、收藏与观看记录。"
+      ],
+      [
+        "移动端播放体验",
+        "适配横屏全屏和 Android 系统画中画，提供中英文界面。原型使用演示内容，公开仓库提供实现代码。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "match",
+      "label": "MOBILE VIDEO",
+      "hub": "移动端播放",
+      "nodes": [
+        "竖屏浏览",
+        "剧集连播",
+        "本地续看"
+      ],
+      "footer": "演示剧目 · Flutter 原型"
+    }
+  },
+  {
+    "slug": "xunbo",
+    "name": "寻播 · Android 视觉遥控实验",
+    "en": "XUNBO",
+    "category": "engineering",
+    "kind": "设备实验",
+    "status": "待真机验收",
+    "tone": "blue",
+    "tagline": "用手机标定电视画面，调试机顶盒的红外按键。",
+    "description": "在 Android 端结合 CameraX 取景与 USB 红外单键调试，提供按键学习、导入和会话记录导出。当前里程碑为 M1。",
+    "role": "Android 客户端与设备调试开发",
+    "tags": [
+      "Android",
+      "CameraX",
+      "USB 红外"
+    ],
+    "period": "2026.10",
+    "images": [],
+    "video": null,
+    "links": [
+      {
+        "name": "查看 GitHub 源码",
+        "url": "https://github.com/stormk-2026/xunbo"
+      }
+    ],
+    "story": "设备联调需要先确认手机看到的屏幕范围，再逐键检查发送的红外信号。我把画面标定与红外操作放进同一个调试会话，方便逐步核验。",
+    "features": [
+      [
+        "电视画面标定",
+        "在 CameraX 取景画面中标出屏幕四角，记录本次会话使用的屏幕区域。"
+      ],
+      [
+        "红外按键调试",
+        "支持单键发送、按键学习与导入，并导出会话记录。保留模拟电视的离线测试流程，真机验收另行完成。"
+      ]
+    ],
+    "visual": "concept",
+    "concept": {
+      "type": "network",
+      "label": "DEVICE LAB",
+      "hub": "视觉遥控",
+      "nodes": [
+        "画面标定",
+        "红外按键",
+        "会话记录"
+      ],
+      "footer": "CameraX 取景 → 红外调试"
+    }
+  },
+  {
     "slug": "remote-control",
     "name": "分布式远程播控系统",
     "en": "AGENT × DEVICES",
