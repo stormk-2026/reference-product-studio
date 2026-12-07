@@ -66,7 +66,7 @@
     "tone": "blue",
     "tagline": "把真实 App 录屏剪成竖屏广告。",
     "description": "为靠应用内广告（IAA）变现的 App 制作推广短片。上传 1–3 段操作录屏，写下用户遇到的问题，就能把真人开场、产品演示、配音和逐词字幕剪成一组竖屏视频。",
-    "role": "基于 MoneyPrinterTurbo 二次开发 · UGC 工作流设计与实现",
+    "role": "UGC 视频工作流设计与开发",
     "tags": [
       "Python / FastAPI",
       "Streamlit",
@@ -85,7 +85,7 @@
         "url": "https://github.com/stormk-2026/MoneyPrinterTurboForUGC"
       }
     ],
-    "story": "同一款 App 往往要尝试多种开场和剪法。基于 MoneyPrinterTurbo，我把真实操作录屏作为演示素材，让创作者先用已有的开场片段批量试剪，再为选中的方案制作对口型开场。",
+    "story": "为同一款 App 试剪不同的广告开场时，我把真实操作录屏作为共用素材。创作者可以先用已有片段批量试剪，选定方案后，再制作与口播同步的真人开场。",
     "features": [
       [
         "同一脚本，多种剪法",

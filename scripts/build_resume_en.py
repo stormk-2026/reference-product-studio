@@ -80,9 +80,9 @@ PROJECTS = [
         "ugc-studio",
         "UGC Studio for App Acquisition",
         "Workflow developer | Python, FFmpeg, Streamlit, FastAPI",
-        "Adapted MoneyPrinterTurbo to produce vertical video ads for ad-supported apps. "
-        "Combined presenter intros, app screen recordings, voiceovers, and word-timed captions "
-        "in a batch rendering workflow.",
+        "Built a workflow that renders batches of vertical ads for ad-supported apps. "
+        "Used FFmpeg to combine presenter intros, real app screen recordings, voiceovers, "
+        "and word-timed captions.",
     ),
     (
         "daqian",
