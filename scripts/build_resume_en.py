@@ -77,6 +77,14 @@ PROJECTS = [
         "Integrated Kimi and Seedream with review steps, usage limits, and private asset storage.",
     ),
     (
+        "ugc-studio",
+        "UGC Studio for App Acquisition",
+        "Workflow developer | Python, FFmpeg, Streamlit, FastAPI",
+        "Adapted MoneyPrinterTurbo to produce vertical video ads for ad-supported apps. "
+        "Combined presenter intros, app screen recordings, voiceovers, and word-timed captions "
+        "in a batch rendering workflow.",
+    ),
+    (
         "daqian",
         "Daqian Travel Preparation Assistant",
         "Independent developer | Nov 2026 | Xiaohongshu mini tool",

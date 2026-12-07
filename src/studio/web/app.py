@@ -342,7 +342,7 @@ def create_app(root=None, *, auth_enabled=None, mailer=None, registration_enable
             request,
             "home",
             "stormg 的产品与实践",
-            "郭慧康 / stormg，Android、Flutter 与全栈开发者。探索流境、AI 视觉工作台和小红书小工具大签。",
+            "郭慧康 / stormg，Android、Flutter 与全栈开发者。探索流境、AI 视觉工作台、小红书小工具大签与 UGC Studio 视频工作流。",
         )
 
     @app.get("/projects")

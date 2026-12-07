@@ -57,6 +57,55 @@
     "image_height": 860
   },
   {
+    "slug": "ugc-studio",
+    "name": "UGC Studio",
+    "en": "UGC STUDIO",
+    "category": "tools",
+    "kind": "开源视频工具",
+    "status": "源码公开",
+    "tone": "blue",
+    "tagline": "把真实 App 录屏剪成竖屏广告。",
+    "description": "为靠应用内广告（IAA）变现的 App 制作推广短片。上传 1–3 段操作录屏，写下用户遇到的问题，就能把真人开场、产品演示、配音和逐词字幕剪成一组竖屏视频。",
+    "role": "基于 MoneyPrinterTurbo 二次开发 · UGC 工作流设计与实现",
+    "tags": [
+      "Python / FastAPI",
+      "Streamlit",
+      "FFmpeg"
+    ],
+    "images": [
+      [
+        "ugc-studio.webp",
+        "UGC Studio 工作台 · 录屏素材、口播与竖屏成片设置"
+      ]
+    ],
+    "video": null,
+    "links": [
+      {
+        "name": "查看 GitHub 源码",
+        "url": "https://github.com/stormk-2026/MoneyPrinterTurboForUGC"
+      }
+    ],
+    "story": "同一款 App 往往要尝试多种开场和剪法。基于 MoneyPrinterTurbo，我把真实操作录屏作为演示素材，让创作者先用已有的开场片段批量试剪，再为选中的方案制作对口型开场。",
+    "features": [
+      [
+        "同一脚本，多种剪法",
+        "同批复用一份口播脚本，替换开场或字幕样式，每批导出 1–5 条素材。比较不同用户痛点时，可沿用录屏另建任务。"
+      ],
+      [
+        "录屏、配音与字幕合成",
+        "用 FFmpeg 将真人开场、操作录屏、配音和逐词字幕合成 1080 × 1920 竖屏 MP4，支持顺序剪辑、上下分屏和画中画。"
+      ],
+      [
+        "工作台与批处理接口",
+        "用 Streamlit 提供素材上传、成片预览和费用估算，用 FastAPI 供其他工具提交任务、查询结果。"
+      ]
+    ],
+    "visual": "browser",
+    "period": "2026.12",
+    "image_width": 1360,
+    "image_height": 900
+  },
+  {
     "slug": "daqian",
     "name": "大签 · 出境准备助手",
     "en": "DAQIAN",
