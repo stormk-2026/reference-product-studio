@@ -79,9 +79,9 @@ PRODUCTS_AND_WORKFLOWS = [
     (
         "ai-comic-workflow",
         "AI Comic Production Workflow",
-        "Workflow and ComfyUI node developer | Sep 2026",
-        "Turned story drafts into editable shots linked to character and scene references. "
-        "Built ComfyUI nodes to select a first frame, preview motion and upscale approved clips.",
+        "ComfyUI node developer | Sep 2026",
+        "Built a shot-by-shot workflow that links storyboards to character and scene references. "
+        "Editors choose a first frame, preview motion and select clips for upscaling.",
     ),
     (
         "ugc-studio",
@@ -93,10 +93,11 @@ PRODUCTS_AND_WORKFLOWS = [
     ),
     (
         "white-label-delivery",
-        "White-Label App Delivery Console",
+        "White-Label App Generation Workbench",
         "Workflow developer | Nov 2026",
-        "Built a console to manage brand variants of Android apps. Tracked brand configuration, "
-        "signed builds, device checks and release materials for each variant.",
+        "Built a local workbench that turns prototype specifications and brand settings into standalone "
+        "Android projects. Each brand has its own signing key. The workbench produces signed APKs and "
+        "Android App Bundles (AABs) and tracks physical-device checks before store submission.",
     ),
     (
         "merchant-content-workbench",

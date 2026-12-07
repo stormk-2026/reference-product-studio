@@ -456,7 +456,12 @@
       "分镜与图生视频"
     ],
     "period": "2026.09",
-    "images": [],
+    "images": [
+      [
+        "comic-comfyui-workflow.png",
+        "ComfyUI 漫剧工作流 · 分镜、首帧和视频节点"
+      ]
+    ],
     "video": null,
     "links": [],
     "story": "制作一组镜头时，选错参考图或首帧会让后续片段偏离分镜。我把分镜清单、参考图编号与已批准的首帧关联起来，让创作者能回到某一镜头重新选图、修改动作或继续生成。",
@@ -474,29 +479,20 @@
         "先生成低清片段，检查角色动作、镜头节奏和前后衔接。只把选中的镜头送去高清增强，修改某个镜头时可以从该镜头的记录继续。"
       ]
     ],
-    "visual": "concept",
-    "concept": {
-      "type": "network",
-      "label": "STORYBOARD TO VIDEO",
-      "hub": "分镜清单",
-      "nodes": [
-        "剧情拆解",
-        "首帧选定",
-        "镜头生成"
-      ],
-      "footer": "选定首帧 → 动态预览 → 高清增强"
-    }
+    "visual": "browser",
+    "image_width": 3744,
+    "image_height": 1786
   },
   {
     "slug": "white-label-delivery",
-    "name": "白标应用交付控制台",
-    "en": "WHITE LABEL DELIVERY",
+    "name": "白标生成工作台",
+    "en": "WHITE LABEL STUDIO",
     "category": "engineering",
     "kind": "发行工程",
     "status": "工程案例",
     "tone": "sand",
-    "tagline": "把每个品牌的配置、签名和商店材料放回对应版本。",
-    "description": "面向多品牌 Android 应用交付，为每个应用管理包名、签名、构建产物和商店材料，方便开发者在提交前逐项核对。",
+    "tagline": "从原型评估、品牌配置到独立签名的 Android 候选包。",
+    "description": "面向多品牌 Android 应用，把原型评估、规格确认、工程生成、独立签名和构建核验编排为九步流程。通过矩阵总览查看各应用的构建产物、商店材料和交付状态。",
     "role": "交付流程设计与实现",
     "tags": [
       "Android",
@@ -504,31 +500,37 @@
       "版本管理"
     ],
     "period": "2026.11",
-    "images": [],
+    "images": [
+      [
+        "white-label-matrix.png",
+        "矩阵资产总览 · 各应用的配置与交付状态"
+      ],
+      [
+        "white-label-build.png",
+        "九步生成流程 · R8、独立签名与隔离构建核验"
+      ]
+    ],
     "video": null,
     "links": [],
     "story": "同时维护几个品牌时，构建通过只是第一步。包体还要与对应品牌的签名、政策链接和商店资料匹配。我把这些资料挂在各自应用的交付记录上，保留人工复核环节。",
     "features": [
       [
-        "按品牌配置与构建",
-        "将应用标识、品牌资源和签名绑定到对应项目。跟踪构建日志和产物，方便核对本次实际交付的版本。"
+        "品牌配置与工程生成",
+        "从原型与功能规格开始，分别确认各应用的品牌资源和配置，生成独立 Android 工程，再进入构建环节。"
       ],
       [
-        "发版材料复核",
-        "把商店资料、政策链接和当前版本放在同一条交付记录上，对候选包做人工确认并保留版本记录。"
+        "独立签名与交付核验",
+        "在构建环节核对 R8、签名与 APK / AAB 产物。各应用的构建记录和商店资料集中展示，最终提交由开发者确认。"
       ]
     ],
-    "visual": "concept",
-    "concept": {
-      "type": "distribution",
-      "label": "ANDROID RELEASES",
-      "hub": "白标交付",
-      "nodes": [
-        "品牌配置",
-        "签名构建",
-        "商店资料"
-      ],
-      "footer": "从候选包到提交前复核"
+    "visual": "browser",
+    "image_width": 3024,
+    "image_height": 1678,
+    "image_dimensions": {
+      "white-label-build.png": [
+        2778,
+        1154
+      ]
     }
   },
   {

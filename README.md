@@ -4,7 +4,7 @@
 
 stormg 的个人产品站与 AI 创作工作台。**[访问网站](https://stormstudio.top)** · [作品集](https://stormstudio.top/projects) · [作品时间线](https://stormstudio.top/#timeline) · [在线简历](https://stormstudio.top/resume)。
 
-支持明暗主题的毛玻璃界面展示个人产品、商业项目与工程经历。流境已上架 [Google Play](https://play.google.com/store/apps/details?id=com.stormg.flower)，首页「已经上线」区域提供下载入口，并保留真实截图与操作演示。觅境仍在上架中，暂不开放下载。OkChat、杭麻馆提供真实产品图片及商店链接；AI 视觉工作台位于作品首位。新增 [UGC Studio](https://stormstudio.top/projects/ugc-studio)，把 App 实际操作录屏剪成竖屏广告。作品还包括小红书小工具[大签 · 出境准备助手](https://stormstudio.top/projects/daqian)。[AI 漫剧制作工作流](https://stormstudio.top/projects/ai-comic-workflow)展示了在 ComfyUI 中逐镜确认首帧、生成动态预览的过程。项目档案还包含白标应用交付控制台、Flutter 应用孵化工作台、服饰商品文案工作台、LumaDrama、寻播，以及 Android / OpenClaw 远程播控、带真实截图的 Trundertrack DApp、心犀、海外发行、运营商大屏。作品详情与在线简历共用资料，缺少实际截图的项目明确展示能力概念示意。
+支持明暗主题的毛玻璃界面展示个人产品、商业项目与工程经历。流境已上架 [Google Play](https://play.google.com/store/apps/details?id=com.stormg.flower)，首页「已经上线」区域提供下载入口，并保留真实截图与操作演示。觅境仍在上架中，暂不开放下载。OkChat、杭麻馆提供真实产品图片及商店链接；AI 视觉工作台位于作品首位。新增 [UGC Studio](https://stormstudio.top/projects/ugc-studio)，把 App 实际操作录屏剪成竖屏广告。作品还包括小红书小工具[大签 · 出境准备助手](https://stormstudio.top/projects/daqian)。[AI 漫剧制作工作流](https://stormstudio.top/projects/ai-comic-workflow)展示了在 ComfyUI 中逐镜确认首帧、生成动态预览的过程。[白标生成工作台](https://stormstudio.top/projects/white-label-delivery)展示了品牌资产总览与独立签名构建的真实界面。项目档案还包含Flutter 应用孵化工作台、服饰商品文案工作台、LumaDrama、寻播，以及 Android / OpenClaw 远程播控、带真实截图的 Trundertrack DApp、心犀、海外发行、运营商大屏。作品详情与在线简历共用资料，缺少实际截图的项目明确展示能力概念示意。
 
 ![Storm Studio 个人站首页](docs/images/portfolio-home.png)
 
