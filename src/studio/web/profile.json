@@ -30,7 +30,8 @@
       "points": [
         "主导或参与海外社交金融、AI 社交、效率工具的双端架构与迭代，独立构建流境、觅境、AI 视觉工作台、小红书小工具大签、远程播控系统与 DApp。",
         "负责跨端架构、音视频 / IM 接入、Web3 钱包交互及前后端部署，通过 AI 辅助研发与验证完成交付。"
-      ]
+      ],
+      "slug": "independent"
     },
     {
       "name": "杭州盛迈通信技术有限公司",
@@ -40,7 +41,8 @@
         "独立负责 IPTV / OTT 移动业务线，开发教育、娱乐、社交等系列应用。",
         "完成浙江、安徽、河南、海南、广东移动及天津联通等多省运营商大屏产品适配、上架与长期技术支持。",
         "优化低算力机顶盒的内存、UI 渲染与复杂列表；主导 Flutter 在新业务中的技术调研与引入。"
-      ]
+      ],
+      "slug": "tv"
     },
     {
       "name": "天津星宇伟业科技有限公司",
@@ -49,7 +51,8 @@
       "points": [
         "负责移动端核心开发，带领团队进行开发进度管理与客户端发布。",
         "主导技术方案验证、评估及压力测试，支持稳定交付。"
-      ]
+      ],
+      "slug": "android-lead"
     },
     {
       "name": "天津拓海科技有限公司",
@@ -57,7 +60,8 @@
       "period": "2016.06 — 2018.11",
       "points": [
         "负责移动端开发，参与商城、支付、IM、企业运维及数字资产类项目的研发。"
-      ]
+      ],
+      "slug": "android-start"
     }
   ],
   "education": "天津大学仁爱学院 · 通信工程本科 · 2012 — 2016",
@@ -70,15 +74,33 @@
     },
     {
       "date": "2026-11",
-      "title": "把行前清单做成小红书小工具",
+      "title": "做出「大签」出境准备小工具",
       "summary": "在「大签」里查目的地、核对入境资料出处，再把要带的材料逐项勾掉。",
       "href": "/projects/daqian"
     },
     {
       "date": "2026-11",
       "title": "流境上架 Google Play",
-      "summary": "把专注计时、心笺和回顾放进同一个 Flutter 应用，发布 Android 版本。",
+      "summary": "5–7 月完成 Flutter 客户端和 Python 后端，将专注计时、心笺与回顾串在一起。11 月，Android 版已可从商店下载。",
       "href": "/projects/flow"
+    },
+    {
+      "date": "2026-10",
+      "title": "觅境加入地点分享",
+      "summary": "在 Flutter 地图上标记好地方，把坐标、现场照片和找点说明存成一条记录，再用链接分享给朋友。",
+      "href": "/projects/seek"
+    },
+    {
+      "date": "2026-09",
+      "title": "发布 AI 视觉工作台 Beta 版",
+      "summary": "从商品实拍生成白底图、场景图和说明书草图。多件商品共用场景时，先确认第一张样图，再生成其余图片。",
+      "href": "/projects/visual-workbench"
+    },
+    {
+      "date": "2026-07",
+      "title": "加入 OkChat 移动端开发",
+      "summary": "为海外社交应用接入 OpenIM 消息和钱包登录，主导 Android、iOS 两端的 TRTC 音视频接入，优化弱网下的通话体验。",
+      "href": "/projects/okchat"
     },
     {
       "date": "2026-06",
@@ -87,10 +109,28 @@
       "href": "/projects/remote-control"
     },
     {
+      "date": "2026-05",
+      "title": "为心犀搭建 Flutter 双端架构",
+      "summary": "5–8 月负责这款 AI 社交应用的 Android 和 iOS 客户端，用 GetX 管理路由与状态，开发会话和离线推送，并与后端联调匹配流程。",
+      "href": "/projects/xinxi"
+    },
+    {
+      "date": "2025-10",
+      "title": "转为自由职业，开始远程协作",
+      "summary": "一边为远程团队做跨端架构、消息和音视频，一边独立开发自己的移动产品，承担客户端、后端和部署。",
+      "href": "/about#career-independent"
+    },
+    {
       "date": "2025-08",
       "title": "开始开发 Trundertrack",
       "summary": "为 Farcaster 用户做交易复盘工具，可以记录策略和心情，也可以分享交易日记。",
       "href": "/projects/trundertrack"
+    },
+    {
+      "date": "2025-01",
+      "title": "参与海外泛娱乐应用发行",
+      "summary": "为印度等市场维护 Android 发行版本，接入 Adjust、AppsFlyer 和深度链接，跟踪用户从广告点击到打开应用的过程。",
+      "href": "/projects/igaming"
     },
     {
       "date": "2024-08",
@@ -101,14 +141,20 @@
     {
       "date": "2019-06",
       "title": "开始做运营商电视大屏应用",
-      "summary": "为教育和娱乐应用适配各省的计费接口、播放器和遥控器导航。",
+      "summary": "参与成长微课、天使宝贝等电视应用，适配各省运营商的计费和播放接口，让用户用遥控器也能顺畅切换页面。",
       "href": "/projects/tv-suite"
+    },
+    {
+      "date": "2018-11",
+      "title": "开始负责 Android 客户端交付",
+      "summary": "从功能开发扩展到协调团队进度和客户端发版，通过原型验证和压力测试评估技术方案。",
+      "href": "/about#career-android-lead"
     },
     {
       "date": "2016-06",
       "title": "从 Android 开发起步",
       "summary": "进入移动端开发行业，参与商城、支付和即时通信类应用的研发。",
-      "href": "/about#experience"
+      "href": "/about#career-android-start"
     }
   ]
 }

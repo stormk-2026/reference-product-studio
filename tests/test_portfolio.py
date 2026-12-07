@@ -46,23 +46,44 @@ def test_home_timeline_links_to_dated_public_projects(tmp_path):
         home = client.get("/").text
         section = re.search(r'<section\b[^>]* id="timeline"[^>]*>(.*?)</section>', home, re.S)
         assert section, "Home page must expose the timeline anchor"
-        listing = re.search(r'<ol class="milestone-list">.*?</ol>', section[1], re.S)
-        assert listing, "Milestones must be available in the server-rendered page"
-        items = ElementTree.fromstring(listing[0]).findall("li")
-        assert len(items) >= 2
+        timeline = ElementTree.fromstring(section[0])
+        items = timeline.findall(".//ol[@class='milestone-list']/li")
+        projects = {"/projects/" + project["slug"]: project["name"] for project in PROJECTS}
+        linked_projects = set()
+        year_targets = {}
         dates = []
+        about = client.get("/about").text
         for item in items:
             month = item.find(".//time").attrib["datetime"]
-            dates.append(date.fromisoformat(month + "-01"))
+            when = date.fromisoformat(month + "-01")
+            dates.append(when)
+            target_id = f"timeline-{when.year}"
+            if when.year not in year_targets:
+                assert item.get("id") == target_id
+                year_targets[when.year] = "#" + target_id
+            else:
+                assert item.get("id") != target_id
             links = item.findall(".//a")
             assert links, f"Milestone {month} needs a detail link"
             for link in links:
                 target = link.attrib["href"]
-                if target == "/about#experience":
-                    assert 'id="experience"' in client.get("/about").text
+                path, _, fragment = target.partition("#")
+                if path == "/about":
+                    assert fragment and f'id="{fragment}"' in about
                 else:
-                    assert target.startswith("/projects/") and target in PUBLIC_PAGES
+                    assert target in projects
+                    detail = client.get(target, follow_redirects=False)
+                    assert detail.status_code == 200
+                    assert projects[target] in detail.text
+                    linked_projects.add(target)
+        assert linked_projects == set(projects)
         assert dates == sorted(dates, reverse=True)
+        nav = timeline.find(".//nav[@aria-label='按年份浏览作品时间线']")
+        assert nav is not None
+        jumps = nav.findall(".//a")
+        assert [link.get("href") for link in jumps] == list(year_targets.values())
+        for year, link in zip(year_targets, jumps, strict=True):
+            assert str(year) in "".join(link.itertext())
 
 
 def test_workspace_requires_login_and_preserves_only_allowed_tool(tmp_path):

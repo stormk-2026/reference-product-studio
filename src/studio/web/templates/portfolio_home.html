@@ -25,11 +25,17 @@
   <header class="milestone-heading">
     <h2 id="timeline-heading">作品时间线</h2>
     <p class="milestone-years">{{ profile.milestones[-1].date[:4] }} — {{ profile.milestones[0].date[:4] }}</p>
+    <nav class="milestone-nav" aria-label="按年份浏览作品时间线">
+      {% for event in profile.milestones %}
+      {% set year = event.date[:4] %}
+      {% if loop.changed(year) %}<a href="#timeline-{{ year }}">{{ year }}</a>{% endif %}
+      {% endfor %}
+    </nav>
     <a class="text-link" href="/about#experience">查看工作经历</a>
   </header>
   <ol class="milestone-list">
     {% for event in profile.milestones %}
-    <li>
+    <li{% if loop.changed(event.date[:4]) %} id="timeline-{{ event.date[:4] }}"{% endif %}>
       <time datetime="{{ event.date }}">{{ event.date|replace('-', '.') }}</time>
       <div class="milestone-story">
         <h3><a href="{{ event.href }}">{{ event.title }} <span aria-hidden="true">↗</span></a></h3>

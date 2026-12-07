@@ -197,6 +197,24 @@ dialog{color:var(--ink)}.contact-value{caret-color:var(--ink)}
   font-variant-numeric: tabular-nums;
   letter-spacing: .08em;
 }
+.milestone-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+  max-width: 17rem;
+  margin: 0 0 1.25rem;
+}
+.milestone-nav a {
+  padding: .32rem .78rem;
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: .9rem;
+  font-variant-numeric: tabular-nums;
+}
+.milestone-nav a:hover, .milestone-nav a:focus-visible { background: var(--tint); }
+.milestone-list li:target h3 { color: var(--green); }
 .milestone-list { list-style: none; margin: 0; padding: 0; }
 .milestone-list li {
   position: relative;
