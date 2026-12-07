@@ -1,0 +1,50 @@
+{% extends "portfolio_base.html" %}
+{% from "resume_links.html" import download_link %}
+{% block page_styles %}<link rel="stylesheet" href="/static/resume-tracks.css?v=tracks-1">{% endblock %}
+{% macro project_entry(entry) %}
+{% set product = project_by_slug[entry.slug] %}
+<article class="track-project" data-resume-project="{{ product.slug }}">
+  <div class="track-row"><h3><a href="https://stormstudio.top/projects/{{ product.slug }}">{{ product.name }}</a></h3><span class="track-period">{{ entry.period|default(product.period) }}</span></div>
+  <p>{{ entry.summary }}</p>
+  <ul>{% for point in entry.bullets %}<li>{{ point }}</li>{% endfor %}</ul>
+</article>
+{% endmacro %}
+{% block content %}
+<div class="track-layout shell">
+  <div class="track-bar">
+    <nav aria-label="简历版本"><a href="/resume">完整履历</a>{% for key, label in [('ai','AI 应用开发'),('mobile','移动端开发')] %}<a href="/resume/{{ key }}" {% if key == track_key %}aria-current="page"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+    {{ download_link(track_key, track.title) }}
+  </div>
+  <article class="track-paper">
+    <div class="track-sheet">
+      <header class="track-head">
+        <h1>郭慧康</h1>
+        <p class="track-title">{{ track.title }}</p>
+        <div class="track-contact"><span>杭州</span><a href="mailto:gg5605568@gmail.com">gg5605568@gmail.com</a><span>微信 506145668</span></div>
+        <div class="track-links"><span>作品集 <a href="https://stormstudio.top">https://stormstudio.top</a></span><span>GitHub <a href="https://github.com/stormk-2026">https://github.com/stormk-2026</a></span></div>
+      </header>
+      <section class="track-section"><h2>个人简介</h2><p>{{ track.intro }}</p></section>
+      <section class="track-section"><h2>核心能力</h2>
+        <dl class="track-skills">{% for title, detail in track.skills %}<div><dt>{{ title }}</dt><dd>{{ detail }}</dd></div>{% endfor %}</dl>
+      </section>
+      <section class="track-section"><h2>代表项目</h2>
+        {% for entry in track.projects[:track.first_page_projects] %}{{ project_entry(entry) }}{% endfor %}
+      </section>
+    </div>
+    <div class="track-sheet">
+      <section class="track-section"><h2>更多项目经历</h2>
+        {% for entry in track.projects[track.first_page_projects:] %}{{ project_entry(entry) }}{% endfor %}
+      </section>
+      <section class="track-section"><h2>工作经历</h2>
+        {% for job in profile.jobs %}
+        <article class="track-job">
+          <div class="track-row"><h3>{{ job.name }} <span class="track-job-role">{{ job.role }}</span></h3><span class="track-period">{{ job.period }}</span></div>
+          <p>{{ track.jobs[job.slug] }}</p>
+        </article>
+        {% endfor %}
+      </section>
+      <section class="track-section"><h2>教育经历</h2><p>{{ profile.education }}</p></section>
+    </div>
+  </article>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+/* The job-specific downloads and the web views use the same typeset document. */
+.track-choices { margin: 28px 0 34px; }
+.track-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.track-choice { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--surface); }
+.track-choice h3 { font-size: 1.15rem; }
+.track-choice p { margin: .6rem 0 1.25rem; color: var(--muted); }
+.track-actions, .track-bar, .track-bar nav, .track-contact, .track-links { display: flex; gap: .7rem 1.15rem; align-items: center; flex-wrap: wrap; }
+.track-actions .button, .track-bar .button { padding: .5rem 1rem; font-size: .9rem; }
+.track-layout { max-width: 940px; margin: 1.6rem auto 4rem; }
+.track-bar { justify-content: space-between; margin-bottom: 1.1rem; }
+.track-bar nav { gap: .25rem; padding: .25rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--surface); }
+.track-bar nav a { padding: .28rem .75rem; border-radius: 2rem; font-size: .9rem; }
+.track-bar nav a[aria-current] { background: var(--tint); color: var(--green); font-weight: 700; }
+.track-paper { border: 1px solid var(--edge); background: var(--glass); border-radius: 24px; box-shadow: var(--shadow); color: var(--ink); }
+.track-sheet { padding: clamp(1.2rem, 5vw, 3.2rem); }
+.track-sheet + .track-sheet { border-top: 1px solid var(--line); }
+.track-paper h1, .track-paper h2, .track-paper h3, .track-paper p, .track-paper dl, .track-paper dd { margin: 0; }
+.track-head { padding-bottom: 1.15rem; border-bottom: 2px solid var(--green); }
+.track-head h1 { font-size: clamp(2.1rem, 4.8vw, 3rem); line-height: 1.15; letter-spacing: .035em; }
+.track-head .track-title { color: var(--green); font-weight: 650; font-size: 1.29rem; margin: .38rem 0 .72rem; }
+.track-contact, .track-links { color: var(--muted); font-size: .91rem; line-height: 1.6; gap: .15em 1.1em; }
+.track-links { margin-top: .24rem; }
+.track-links a, .track-contact a, .track-project h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.track-section { margin-top: 1.45rem; }
+.track-sheet > .track-section:first-child { margin-top: 0; }
+.track-section h2 { font-size: 1.08rem; line-height: 1.45; color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin-bottom: .63rem; }
+.track-paper p, .track-paper li, .track-paper dd { line-height: 1.65; }
+.track-skills > div { display: grid; grid-template-columns: minmax(7.5em, 23%) 1fr; gap: .75em; padding: .22rem 0; }
+.track-skills dt { font-weight: 650; }
+.track-project + .track-project { margin-top: .85rem; }
+.track-row { display: flex; justify-content: space-between; gap: .45em 1em; align-items: baseline; }
+.track-row h3 { font-size: 1.015rem; line-height: 1.45; }
+.track-period, .track-job-role { color: var(--muted); font-size: .84em; font-weight: 450; }
+.track-period { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.track-project ul { margin: .22rem 0 0; padding-inline-start: 1.2em; }
+.track-project li::marker { color: var(--green); }
+.track-job + .track-job { margin-top: .55rem; }
+.track-job-role { margin-left: .4rem; }
+@media screen and (max-width: 700px) {
+  .resume-page .social-dock, .resume_track-page .social-dock {
+    position: relative;
+    inset: auto;
+    width: fit-content;
+    margin: 0 1rem max(14px, env(safe-area-inset-bottom)) auto;
+  }
+  .track-choice-grid { grid-template-columns: 1fr; }
+  .track-choices { margin-block: 20px; }
+  .track-layout { width: calc(100% - 24px); }
+  .track-bar nav a { padding-inline: .6rem; }
+  .track-row { flex-wrap: wrap; gap: .12em .75em; }
+  .track-skills > div { display: block; padding: .35rem 0; }
+  .track-paper { border-radius: 18px; }
+  .track-job-role { display: inline-block; }
+}
+@media print {
+  @page role-resume { size: A4; margin: 14mm 16mm; }
+  .track-choices, .track-bar { display: none !important; }
+  .resume_track-page { page: role-resume; }
+  .resume_track-page main { padding: 0; }
+  .track-layout, .track-paper { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none; background: white; }
+  .track-paper { font: 11.4pt/1.57 "PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif; color: #172a30; --green: #245a59; --line: #b6c7c7; --muted: #475c62; }
+  .track-sheet { padding: 0; }
+  .track-sheet + .track-sheet { break-before: page; border: 0; }
+  .track-head { padding-bottom: 3mm; }
+  .track-head h1 { font-size: 25pt; }
+  .track-head .track-title { font-size: 15pt; margin: 1.5mm 0; }
+  .track-contact, .track-links { font-size: 10pt; }
+  .track-links { margin-top: .5mm; }
+  .track-section { margin-top: 5mm; }
+  .track-section h2 { font-size: 13pt; margin: 0 0 2.2mm; padding-bottom: 1mm; break-after: avoid; }
+  .track-paper p, .track-paper li, .track-paper dd { line-height: 1.57; }
+  .track-skills > div { padding: 1mm 0; }
+  .track-row h3 { font-size: 12pt; }
+  .track-project, .track-job { break-inside: avoid; }
+  .track-project + .track-project { margin-top: 3.7mm; }
+  .track-project ul { margin-top: .6mm; }
+  .track-job + .track-job { margin-top: 2.5mm; }
+}

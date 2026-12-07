@@ -48,7 +48,14 @@ from studio.services.workflow import Workflow
 from studio.storage.backend import StorageError
 from studio.storage.images import MAX_BYTES
 from studio.web.copy import COPY
-from studio.web.portfolio import PROFILE, PROJECT_BY_SLUG, PROJECTS, PUBLIC_PAGES, SOCIALS
+from studio.web.portfolio import (
+    PROFILE,
+    PROJECT_BY_SLUG,
+    PROJECTS,
+    PUBLIC_PAGES,
+    RESUME_TRACKS,
+    SOCIALS,
+)
 
 
 class EditBody(StrictModel):
@@ -150,7 +157,7 @@ def create_app(root=None, *, auth_enabled=None, mailer=None, registration_enable
             request.state.user = user
             public = (
                 request.url.path in PUBLIC_PAGES
-                or request.url.path.startswith("/projects/")
+                or request.url.path.startswith(("/projects/", "/resume/"))
                 or request.url.path
                 in {
                     "/login",
@@ -319,7 +326,7 @@ def create_app(root=None, *, auth_enabled=None, mailer=None, registration_enable
         tool = request.query_params.get("tool")
         return "?tool=" + tool if tool in {"promo", "drawing", "content"} else ""
 
-    def portfolio_page(request, page, title, description, project=None):
+    def portfolio_page(request, page, title, description, project=None, track_key=None):
         return templates.TemplateResponse(
             request=request,
             name="portfolio_" + page + ".html",
@@ -332,6 +339,9 @@ def create_app(root=None, *, auth_enabled=None, mailer=None, registration_enable
                 "profile": PROFILE,
                 "project": project,
                 "socials": SOCIALS,
+                "resume_tracks": RESUME_TRACKS,
+                "track": RESUME_TRACKS.get(track_key),
+                "track_key": track_key,
                 "year": datetime.now(ZoneInfo("Asia/Shanghai")).year,
             },
         )
@@ -374,7 +384,16 @@ def create_app(root=None, *, auth_enabled=None, mailer=None, registration_enable
             request,
             "resume",
             "郭慧康 · 简历",
-            "移动端、Flutter 与 AI 产品开发；可打印保存的在线简历。",
+            "按岗位查看 AI 应用开发与 Android / Flutter 移动端开发简历，下载对应的中文 PDF。",
+        )
+
+    @app.get("/resume/{track_key}")
+    def resume_for_role(track_key: str, request: WebRequest):
+        track = RESUME_TRACKS.get(track_key)
+        if track is None:
+            raise HTTPException(404, "简历版本不存在")
+        return portfolio_page(
+            request, "resume_track", track["title"] + " · 郭慧康", track["intro"], track_key=track_key
         )
 
     @app.get("/robots.txt")

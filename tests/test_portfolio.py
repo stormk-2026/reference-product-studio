@@ -5,7 +5,7 @@ from xml.etree import ElementTree
 from fastapi.testclient import TestClient
 
 from studio.web.app import create_app
-from studio.web.portfolio import PROJECTS, PUBLIC_PAGES
+from studio.web.portfolio import PROJECTS, PUBLIC_PAGES, RESUME_TRACKS
 
 
 def test_public_portfolio_does_not_create_private_workflow(tmp_path, monkeypatch):
@@ -28,7 +28,7 @@ def test_public_portfolio_does_not_create_private_workflow(tmp_path, monkeypatch
                     assert "Storm Studio" in response.text
                     assert "浙ICP备2026082439号-1" in response.text
                     assert "frame-ancestors 'none'" in response.headers["content-security-policy"]
-                    if path == "/resume":
+                    if path == "/resume" or path.startswith("/resume/"):
                         assert "<h1>郭慧康</h1>" in response.text
                     else:
                         assert "stormg" in response.text, path
@@ -39,6 +39,34 @@ def test_public_portfolio_does_not_create_private_workflow(tmp_path, monkeypatch
             assert legacy_tools.status_code == 308
             assert legacy_tools.headers["location"] == "/projects/visual-workbench"
     assert not (tmp_path / "studio.db").exists()
+
+
+def test_role_resumes_have_distinct_projects_and_public_downloads(tmp_path):
+    app = create_app(tmp_path, auth_enabled=True)
+    with TestClient(app, base_url="https://stormstudio.top") as client:
+        hub = client.get("/resume").text
+        assert 'href="/static/portfolio/stormg-resume-en.pdf?' in hub
+        downloads = []
+        selections = []
+        for key, track in RESUME_TRACKS.items():
+            path = "/resume/" + key
+            page = client.get(path)
+            assert page.status_code == 200
+            assert f'href="{path}"' in hub and track["title"] in page.text
+            assert not re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", page.text)
+            selected = re.findall(r'data-resume-project="([^"]+)"', page.text)
+            assert selected == [item["slug"] for item in track["projects"]]
+            selections.append(selected)
+            for slug in selected:
+                assert f'href="https://stormstudio.top/projects/{slug}"' in page.text
+            link = re.search(r'href="(/static/portfolio/[^"]+\.pdf\?[^"]+)" download=', page.text)
+            assert link and link[1] in hub and f"-{key}-zh.pdf" in link[1]
+            pdf = client.get(link[1])
+            assert pdf.status_code == 200 and pdf.headers["content-type"] == "application/pdf"
+            assert pdf.content.startswith(b"%PDF-")
+            downloads.append(pdf.content)
+        assert selections[0] != selections[1] and downloads[0] != downloads[1]
+        assert client.get("/resume/unknown").status_code == 404
 
 
 def test_home_timeline_links_to_dated_public_projects(tmp_path):
