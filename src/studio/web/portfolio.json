@@ -54,7 +54,8 @@
     "visual": "browser",
     "period": "2026 · 持续迭代",
     "image_width": 1920,
-    "image_height": 860
+    "image_height": 860,
+    "resume_brief": "用 Python、FastAPI 接入 Kimi 和 Seedream。先确认首张样图再批量出图，按账号隔离素材、核算用量，避免重复提交。"
   },
   {
     "slug": "ugc-studio",
@@ -103,7 +104,8 @@
     "visual": "browser",
     "period": "2026.12",
     "image_width": 1360,
-    "image_height": 900
+    "image_height": 900,
+    "resume_brief": "用 FFmpeg 把真人开场、应用录屏和逐词字幕剪成多版竖屏短片。通过 FastAPI 调度任务，用 Streamlit 预览并估算成本。"
   },
   {
     "slug": "daqian",
@@ -159,7 +161,8 @@
     "visual": "phones",
     "period": "2026.11",
     "image_width": 780,
-    "image_height": 1688
+    "image_height": 1688,
+    "resume_brief": "为小红书开发出境准备工具，按目的地和出行条件筛选入境要求，附上政策出处并生成可勾选的行前清单。"
   },
   {
     "slug": "flow",
@@ -221,7 +224,8 @@
     "visual": "phones",
     "period": "2026.05 — 2026.07",
     "image_width": 1320,
-    "image_height": 2868
+    "image_height": 2868,
+    "resume_brief": "独立完成 Flutter 客户端、Python API 和部署，把专注计时、图文心笺和历史回顾串联起来，Android 版已上架 Google Play。"
   },
   {
     "slug": "seek",
@@ -271,9 +275,10 @@
       ]
     ],
     "visual": "phones",
-    "period": "",
+    "period": "2026.10 · 地点分享",
     "image_width": 1320,
-    "image_height": 2868
+    "image_height": 2868,
+    "resume_brief": "用 Flutter 和 Python 开发地图收藏与分享工具，将照片、坐标和找点说明存为一条记录，支持本地草稿与链接分享。"
   },
   {
     "slug": "trundertrack",
@@ -321,7 +326,8 @@
     ],
     "visual": "phones",
     "image_width": 1320,
-    "image_height": 2868
+    "image_height": 2868,
+    "resume_brief": "为 Farcaster 开发交易复盘 Mini DApp，以 Riverpod 管理状态，优化交易动态长列表和 AI 分析结果的流式显示。"
   },
   {
     "slug": "okchat",
@@ -379,7 +385,8 @@
     "visual": "posters",
     "period": "2026.07 — 至今",
     "image_width": 1242,
-    "image_height": 2688
+    "image_height": 2688,
+    "resume_brief": "在 Android 与 iOS 上接入 OpenIM 和腾讯云 TRTC，处理消息漫游、离线推送与多端同步，针对海外弱网优化进房和通话。"
   },
   {
     "slug": "hangmaguan",
@@ -437,7 +444,8 @@
     "visual": "landscape",
     "period": "2024.08 — 2025.10",
     "image_width": 626,
-    "image_height": 288
+    "image_height": 288,
+    "resume_brief": "用 Cocos 和 TypeScript 开发大厅和功能页，设计与 Android 的通信接口，处理跨页面跳转和数据同步。产品已在 App Store 上架。"
   },
   {
     "slug": "ai-comic-workflow",
@@ -481,7 +489,8 @@
     ],
     "visual": "browser",
     "image_width": 3744,
-    "image_height": 1786
+    "image_height": 1786,
+    "resume_brief": "在 ComfyUI 开发分镜节点，衔接 Kimi、角色参考和首帧确认。逐镜预览动作，选片后再做高清增强。"
   },
   {
     "slug": "white-label-delivery",
@@ -531,7 +540,8 @@
         2778,
         1154
       ]
-    }
+    },
+    "resume_brief": "按品牌生成独立 Android 工程并配置签名，将 APK、AAB 构建产物与真机核验、商店资料和版本记录关联起来。"
   },
   {
     "slug": "indie-app-factory",
@@ -575,7 +585,8 @@
         "本地验收"
       ],
       "footer": "Flutter 模板 → 测试包 → 验收报告"
-    }
+    },
+    "resume_brief": "从 Flutter 模板生成工具应用，验证广告解锁、订阅恢复和次数扣减，生成 Android 测试包与校验结果。"
   },
   {
     "slug": "merchant-content-workbench",
@@ -624,7 +635,8 @@
         "人工审核"
       ],
       "footer": "资料版本 → 草稿 → 确认导出"
-    }
+    },
+    "resume_brief": "校验商品资料，把未知字段留给编辑确认。在本地版接入 Kimi 起草文案，保留修订历史，按审核版本导出。"
   },
   {
     "slug": "luma-drama",
@@ -673,7 +685,8 @@
         "本地续看"
       ],
       "footer": "演示剧目 · Flutter 原型"
-    }
+    },
+    "resume_brief": "用 Flutter 验证竖屏切剧、按集连播和断点续看，在 Android 端适配画中画播放。"
   },
   {
     "slug": "xunbo",
@@ -722,7 +735,8 @@
         "会话记录"
       ],
       "footer": "CameraX 取景 → 红外调试"
-    }
+    },
+    "resume_brief": "用 CameraX 标定电视画面的四角，接入 USB 红外按键学习和发送，支持导出调试记录。"
   },
   {
     "slug": "remote-control",
@@ -770,7 +784,8 @@
         "局域网指令"
       ],
       "footer": "执行 → 监控 → 诊断与自愈"
-    }
+    },
+    "resume_brief": "把 Android、红外与局域网指令封装为 OpenClaw 工具，用 YOLO 定位屏幕，多模态模型判断页面变化并辅助异常恢复。"
   },
   {
     "slug": "xinxi",
@@ -818,7 +833,8 @@
         "互动动效"
       ],
       "footer": "Flutter · iOS + Android"
-    }
+    },
+    "resume_brief": "用 Flutter 和 GetX 搭建 Android、iOS 双端架构，负责即时通信与消息同步，并联调 AI 匹配结果和交互动效。"
   },
   {
     "slug": "igaming",
@@ -870,7 +886,8 @@
         "运行维护"
       ],
       "footer": "AB 版本 · DeepLink · PWA"
-    }
+    },
+    "resume_brief": "面向印度等市场维护发行版本，接入 Adjust、AppsFlyer 与深度链接，优化低端设备弱网下的连接稳定性。"
   },
   {
     "slug": "tv-suite",
@@ -923,6 +940,7 @@
         "乐趣园"
       ],
       "footer": "计费适配 · 视频播放 · 焦点导航"
-    }
+    },
+    "resume_brief": "为多省运营商适配计费、播放和遥控器导航，优化低算力机顶盒的内存占用与长列表渲染，持续维护教育和娱乐应用。"
   }
 ]

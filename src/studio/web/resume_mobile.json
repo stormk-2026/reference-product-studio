@@ -1,11 +1,11 @@
 {
   "title": "Android / Flutter 移动端开发工程师",
-  "intro": "自 2016 年从事移动端开发。负责过多省运营商机顶盒应用、海外社交 App 的消息与音视频通话，也独立完成了 Flutter 专注应用「流境」的客户端、Python 后端和 Google Play 发布。",
+  "intro": "自 2016 年从事移动端开发，做过运营商大屏、海外社交和实时音视频。独立开发 Flutter 应用「流境」并上架 Google Play，也把 Android 设备控制与多模态识别用于远程播控。",
   "skills": [
-    ["Android 原生与跨端通信", "使用 Kotlin、Java 开发 Android 应用，通过 MethodChannel、JSBridge 对接原生能力，处理页面跳转与跨端数据同步。"],
-    ["Flutter 与全栈开发", "使用 Dart、GetX 和 Riverpod 组织路由与状态。为个人产品开发 Python API，负责客户端联调、部署和商店发布。"],
-    ["即时通信与实时音视频", "集成 OpenIM 和腾讯云 TRTC，处理多端消息同步、离线推送，以及弱网下的进房等待、通话卡顿和回声。"],
-    ["构建与上架", "按品牌管理签名、APK 和 AAB，核验真机表现与商店资料。处理 Google Play 插屏广告拒审时，将预加载与展示分开，缓存未就绪就跳过。复审通过后分阶段放量。"]
+    ["Android 与 Flutter", "用 Kotlin、Java 开发原生模块，结合 Dart、GetX 与 Riverpod 管理跨端状态，通过 MethodChannel 对接系统能力。"],
+    ["即时通信与音视频", "接入 OpenIM 和 TRTC，处理消息漫游、离线推送与多端同步，优化海外弱网下的进房耗时、通话卡顿和回声。"],
+    ["全栈与 AI 应用", "用 Python / FastAPI 开发图像服务，在 ComfyUI 中编排分镜，用多模态模型核对 OpenClaw Agent 的播控结果。"],
+    ["AI Coding 与发布", "用 Claude Code、Codex 和 Cursor 辅助实现与重构，逐项审查代码、真机联调，负责签名构建与商店发布。"]
   ],
   "projects": [
     {
@@ -45,15 +45,15 @@
       "summary": "为多品牌 Android 应用开发本地工作台，从原型规格和品牌配置生成独立工程。",
       "bullets": [
         "按品牌分别管理资源、包体与签名，构建 APK / AAB 并核验最终产物。",
-        "将版本对应的商店资料与真机核验记录放在一起，供发布人提交前逐项确认。"
+        "将真机核验、商店资料和隐私申报关联到具体版本。提交前逐项复核，保留每个版本的构建和签名记录。"
       ]
     }
   ],
   "first_page_projects": 2,
   "jobs": {
-    "independent": "独立交付流境等 Flutter 全栈应用，为海外项目开发双端消息与音视频功能，并搭建 Android 多品牌构建工具。",
-    "tv": "负责 IPTV / OTT 业务的产品开发、多省运营商适配与长期维护，并推动 Flutter 在新业务中的引入。",
-    "android-lead": "负责 Android 客户端核心功能，组织技术验证、压力测试和发布审核，协调团队开发进度。",
-    "android-start": "开发 Android 端支付、即时通信及数字资产业务功能。"
+    "independent": "独立交付「流境」「觅境」的 Flutter 客户端与 Python 后端。为海外社交应用接入消息与音视频，开发多品牌 Android 构建工具。",
+    "tv": "负责运营商 IPTV / OTT 应用开发，适配多省计费与播放接口，优化遥控器焦点导航和列表性能，主导 Flutter 技术选型。",
+    "android-lead": "负责 Android 客户端核心功能，组织技术验证和压力测试，协调团队开发进度并管理版本发布。",
+    "android-start": "开发移动商城、支付与即时通信功能，参与企业运维和数字资产类 Android 应用开发。"
   }
 }

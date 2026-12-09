@@ -36,6 +36,7 @@ from studio.web.portfolio import (  # noqa: E402
 WEB = ROOT / "src/studio/web"
 STATIC = WEB / "static"
 SITE = "https://stormstudio.top"
+PAGE_COUNT = 3
 PRIVATE_FILENAMES = {
     "ai": "郭慧康-AI应用开发工程师-BOSS投递版.pdf",
     "mobile": "郭慧康-Android与Flutter移动端开发工程师-BOSS投递版.pdf",
@@ -82,6 +83,8 @@ def write_searchable_pdf(data, path):
         return match[1] + f"<{ord(character):04X}>".encode("ascii")
 
     writer = PdfWriter(clone_from=BytesIO(data))
+    if len(writer.pages) != PAGE_COUNT:
+        raise ValueError(f"{path.name}: expected {PAGE_COUNT} pages, got {len(writer.pages)}.")
     for page in writer.pages:
         for ref in page["/Resources"]["/Font"].values():
             cmap = ref.get_object().get("/ToUnicode")
@@ -126,7 +129,7 @@ def build(output, phone=None):
         for key in RESUME_TRACKS:
             page.goto(f"{SITE}/resume/{key}", wait_until="load")
             page.evaluate("document.fonts.ready")
-            if page.locator(".track-sheet").count() != 2 or missing:
+            if page.locator(".track-sheet").count() != PAGE_COUNT or missing:
                 raise RuntimeError(f"Invalid resume layout or missing resources for {key}: {missing}")
             if phone:
                 page.locator(".track-contact").evaluate(

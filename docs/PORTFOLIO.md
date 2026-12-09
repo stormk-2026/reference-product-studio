@@ -45,4 +45,4 @@ AI 工作台置顶，已有真实截图的项目排列在概念项目之前。Tr
 
 ## 岗位简历与 PDF
 
-在 `/resume` 选择 AI 应用开发或移动端开发，可在线阅读、下载对应的中文 A4 PDF。完整项目档案、中文打印和通用英文 PDF 仍在同页。岗位文案分别维护在 `src/studio/web/resume_ai.json`、`resume_mobile.json`；项目名称与工作经历沿用公开档案。更新后，用 `scripts/build_resume_zh.py` 以同一网页模板重建两份公开 PDF，并检查分页和文字提取。带私人联系信息的投递副本只在站点目录外生成。
+在 `/resume` 选择 AI 应用开发或移动端开发，可在线阅读、下载对应的中文 A4 PDF。完整项目档案、中文打印和通用英文 PDF 仍在同页。岗位文案分别维护在 `src/studio/web/resume_ai.json`、`resume_mobile.json`；两版共享完整作品集与任职时间。每版的 projects 定义详写项目，其余作品依次使用另一版本的项目顺序和公开作品顺序，摘要取自 portfolio.json 的 resume_brief。每个项目只出现一次。更新后，用 `scripts/build_resume_zh.py` 以同一网页模板重建两份公开 PDF，并检查分页和文字提取。带私人联系信息的投递副本只在站点目录外生成。

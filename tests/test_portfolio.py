@@ -41,7 +41,7 @@ def test_public_portfolio_does_not_create_private_workflow(tmp_path, monkeypatch
     assert not (tmp_path / "studio.db").exists()
 
 
-def test_role_resumes_have_distinct_projects_and_public_downloads(tmp_path):
+def test_role_resumes_cover_the_same_catalogue_with_distinct_priorities(tmp_path):
     app = create_app(tmp_path, auth_enabled=True)
     with TestClient(app, base_url="https://stormstudio.top") as client:
         hub = client.get("/resume").text
@@ -55,7 +55,13 @@ def test_role_resumes_have_distinct_projects_and_public_downloads(tmp_path):
             assert f'href="{path}"' in hub and track["title"] in page.text
             assert not re.search(r"(?<!\d)1[3-9]\d{9}(?!\d)", page.text)
             selected = re.findall(r'data-resume-project="([^"]+)"', page.text)
-            assert selected == [item["slug"] for item in track["projects"]]
+            expected = {project["slug"] for project in PROJECTS}
+            assert len(selected) == len(expected) and set(selected) == expected
+            featured = [item["slug"] for item in track["projects"]]
+            assert selected[: len(featured)] == featured
+            assert page.text.count('class="track-sheet"') == 3
+            for skill in ("Android", "Flutter", "Python", "FastAPI", "ComfyUI", "AI Coding"):
+                assert skill in page.text
             selections.append(selected)
             for slug in selected:
                 assert f'href="https://stormstudio.top/projects/{slug}"' in page.text

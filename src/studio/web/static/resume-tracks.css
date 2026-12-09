@@ -1,5 +1,6 @@
 /* The job-specific downloads and the web views use the same typeset document. */
 .track-choices { margin: 28px 0 34px; }
+.track-choices > p { margin: 0 0 1rem; color: var(--muted); }
 .track-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .track-choice { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--surface); }
 .track-choice h3 { font-size: 1.15rem; }
@@ -20,14 +21,14 @@
 .track-head .track-title { color: var(--green); font-weight: 650; font-size: 1.29rem; margin: .38rem 0 .72rem; }
 .track-contact, .track-links { color: var(--muted); font-size: .91rem; line-height: 1.6; gap: .15em 1.1em; }
 .track-links { margin-top: .24rem; }
-.track-links a, .track-contact a, .track-project h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.track-links a, .track-contact a, .track-project h3 a:hover, .track-brief h3 a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .track-section { margin-top: 1.45rem; }
 .track-sheet > .track-section:first-child { margin-top: 0; }
 .track-section h2 { font-size: 1.08rem; line-height: 1.45; color: var(--green); border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin-bottom: .63rem; }
 .track-paper p, .track-paper li, .track-paper dd { line-height: 1.65; }
 .track-skills > div { display: grid; grid-template-columns: minmax(7.5em, 23%) 1fr; gap: .75em; padding: .22rem 0; }
 .track-skills dt { font-weight: 650; }
-.track-project + .track-project { margin-top: .85rem; }
+.track-project + .track-project, .track-brief + .track-brief { margin-top: .85rem; }
 .track-row { display: flex; justify-content: space-between; gap: .45em 1em; align-items: baseline; }
 .track-row h3 { font-size: 1.015rem; line-height: 1.45; }
 .track-period, .track-job-role { color: var(--muted); font-size: .84em; font-weight: 450; }
@@ -71,7 +72,13 @@
   .track-paper p, .track-paper li, .track-paper dd { line-height: 1.57; }
   .track-skills > div { padding: 1mm 0; }
   .track-row h3 { font-size: 12pt; }
-  .track-project, .track-job { break-inside: avoid; }
+  .track-project, .track-job, .track-brief { break-inside: avoid; }
+  .track-sheet:last-child { font-size: 11pt; }
+  .track-sheet:last-child p { line-height: 1.5; }
+  .track-brief + .track-brief { margin-top: 2.8mm; }
+  .track-brief .track-row h3 { font-size: 11.3pt; }
+  .track-additional .track-brief + .track-brief { margin-top: 2.3mm; }
+  .track-additional .track-brief p { line-height: 1.5; }
   .track-project + .track-project { margin-top: 3.7mm; }
   .track-project ul { margin-top: .6mm; }
   .track-job + .track-job { margin-top: 2.5mm; }

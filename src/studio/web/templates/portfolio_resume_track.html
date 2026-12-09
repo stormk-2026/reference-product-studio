@@ -1,12 +1,21 @@
 {% extends "portfolio_base.html" %}
 {% from "resume_links.html" import download_link %}
-{% block page_styles %}<link rel="stylesheet" href="/static/resume-tracks.css?v=tracks-1">{% endblock %}
+{% block page_styles %}<link rel="stylesheet" href="/static/resume-tracks.css?v=tracks-2">{% endblock %}
 {% macro project_entry(entry) %}
 {% set product = project_by_slug[entry.slug] %}
 <article class="track-project" data-resume-project="{{ product.slug }}">
   <div class="track-row"><h3><a href="https://stormstudio.top/projects/{{ product.slug }}">{{ product.name }}</a></h3><span class="track-period">{{ entry.period|default(product.period) }}</span></div>
   <p>{{ entry.summary }}</p>
   <ul>{% for point in entry.bullets %}<li>{{ point }}</li>{% endfor %}</ul>
+</article>
+{% endmacro %}
+{% macro project_brief(product, period) %}
+<article class="track-brief" data-resume-project="{{ product.slug }}">
+  <div class="track-row">
+    <h3><a href="https://stormstudio.top/projects/{{ product.slug }}">{{ product.name }}</a></h3>
+    {% if period %}<span class="track-period">{{ period }}</span>{% endif %}
+  </div>
+  <p>{{ product.resume_brief }}</p>
 </article>
 {% endmacro %}
 {% block content %}
@@ -32,8 +41,25 @@
       </section>
     </div>
     <div class="track-sheet">
-      <section class="track-section"><h2>更多项目经历</h2>
+      <section class="track-section"><h2>{{ 'AI 内容生成与审核' if track_key == 'ai' else 'Android 终端与应用发行' }}</h2>
         {% for entry in track.projects[track.first_page_projects:] %}{{ project_entry(entry) }}{% endfor %}
+      </section>
+      <section class="track-section track-related">
+        <h2>{{ '移动端与应用发行' if track_key == 'ai' else 'AI 应用与智能体工程' }}</h2>
+        {% for entry in track.related %}
+          {% set product = project_by_slug[entry.slug] %}
+          {{ project_brief(product, entry.period|default(product.period)) }}
+        {% endfor %}
+      </section>
+      <section class="track-section track-release">
+        <h2>Google Play 审核整改</h2>
+        <p>海外工具应用因插屏广告打断用户操作被拒。弱网下，用户开始点击时广告才加载完成，回调随即弹出插屏。我改为提前缓存，仅在操作结束时展示，未就绪就跳过，并设置全局冷却时间。重新提交后不到 24 小时通过审核，按 10%、50%、100% 分阶段发布。</p>
+      </section>
+    </div>
+    <div class="track-sheet">
+      <section class="track-section track-additional">
+        <h2>其他产品与工程实践</h2>
+        {% for product in track.additional %}{{ project_brief(product, product.period) }}{% endfor %}
       </section>
       <section class="track-section"><h2>工作经历</h2>
         {% for job in profile.jobs %}
