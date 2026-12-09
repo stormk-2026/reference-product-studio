@@ -37,7 +37,7 @@
 .track-project li::marker { color: var(--green); }
 .track-job + .track-job { margin-top: .55rem; }
 .track-job-role { margin-left: .4rem; }
-@media screen and (max-width: 1380px) {
+@media screen and (max-width: 1600px) {
   .resume-page .social-dock, .resume_track-page .social-dock {
     position: relative;
     inset: auto;
