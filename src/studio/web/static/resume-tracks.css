@@ -37,13 +37,15 @@
 .track-project li::marker { color: var(--green); }
 .track-job + .track-job { margin-top: .55rem; }
 .track-job-role { margin-left: .4rem; }
-@media screen and (max-width: 700px) {
+@media screen and (max-width: 1380px) {
   .resume-page .social-dock, .resume_track-page .social-dock {
     position: relative;
     inset: auto;
     width: fit-content;
     margin: 0 1rem max(14px, env(safe-area-inset-bottom)) auto;
   }
+}
+@media screen and (max-width: 700px) {
   .track-choice-grid { grid-template-columns: 1fr; }
   .track-choices { margin-block: 20px; }
   .track-layout { width: calc(100% - 24px); }
